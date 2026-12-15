@@ -4,7 +4,6 @@ const movies = [
   { title: "The Man with the Bag", basePrice: 80000 },
   { title: "Violent Night 2", basePrice: 80000 },
   { title: "Above the Below", basePrice: 80000 },
-  { title: "The Hunger Games: Sunrise on the Reaping", basePrice: 80000 }
 ];
 const seatRows = "ABCDEFGH";
 const seatsPerRow = 10;
