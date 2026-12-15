@@ -64,7 +64,7 @@
         <h1 id="total-price"></h1>
       <section id="guest-details" class="guest-details" hidden>
         <h2>Guest details</h2>
-        <form class="guest-form">
+        <form class="guest-form" id="guest-form">
           <label for="guest-name">
             Name
             <input id="guest-name" class="input" type="text" autocomplete="name" required>
@@ -77,11 +77,11 @@
             Phone
             <input id="guest-phone" class="input" type="tel" autocomplete="tel" required>
           </label>
-          <label>
+          <label for="promotion-code">
             Promotion code
             <input id="promotion-code" class="input" type="text" placeholder="Enter promotion code">
           </label>
-          <button type="submit" class="button button-primary" id="submit" disabled>CHECK OUT</button>
+          <input type="submit" class="button button-primary" id="checkout" value="CHECKOUT" disabled></input>
         </form>
       </section>
       </div>

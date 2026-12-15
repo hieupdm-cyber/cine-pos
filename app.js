@@ -245,8 +245,8 @@ document.getElementById("movie-list").addEventListener("click", (event) => {
 
   clearBooking();
   selectedMovie = movieTitle;
-  renderSeatMap(selectedMovie);
   loadSeats(selectedMovie);
+  renderSeatMap(selectedMovie);
 });
 
 document.getElementById("seat-map").addEventListener("click", (event) => {
@@ -285,7 +285,8 @@ document.getElementById("clear-checkout").addEventListener("click", () => {
   updateCheckout();
 });
 
-document.getElementById("checkout").addEventListener("submit", (e) => {
+
+document.getElementById("guest-form").addEventListener("submit", (e) => {
   e.preventDefault();
 
   const confirmation = confirm("Are you sure to proceed?");
