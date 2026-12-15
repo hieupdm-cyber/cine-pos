@@ -24,25 +24,68 @@
         <ul class="horizontal-list" id="movie-list"></ul>
       </section>
 
-      <section id="seat-selection" class="seat-selection" aria-live="polite" hidden>
+      <section id="seat-selection" class="seat-selection" hidden>
         <h2 id="seat-selection-title"></h2>
-        <div class="screen" aria-hidden="true">Screen</div>
-        <div id="seat-map" class="seat-map" role="img"></div>
-        <div class="seat-legend" aria-label="Seat availability">
-          <span><span class="seat seat-available" aria-hidden="true"></span> Available</span>
-          <span><span class="seat seat-occupied" aria-hidden="true"></span> Occupied</span>
+        <div class="screen">Screen</div>
+        <div id="seat-map" class="seat-map"></div>
+        <div class="seat-legend">
+          <span><span class="seat seat-available"></span> Available</span>
+          <span><span class="seat seat-vip"></span> VIP</span>
+          <span><span class="seat seat-couple"></span> COUPLE</span>
+          <span><span class="seat seat-selected"></span> Selected</span>
+          <span><span class="seat seat-occupied"></span> Occupied</span>
         </div>
       </section>
     </div>
   </main>
 
   <aside class="view">
-    <form class="view-content">
+    <div class="view-content">
       <div class="hstack">
         <h2 class="spacer">Checkout</h2>
-        <button type="button" class="button button-destructive">Clear</button>
+        <button type="button" class="button button-destructive" id="clear-checkout" disabled>Clear</button>
       </div>
-    </form>
+      <p id="checkout-empty">Choose seats to add them to checkout.</p>
+      <div id="checkout-summary" hidden>
+        <h3 id="checkout-movie"></h3>
+        <div id="tiers" hidden>
+          <p id="normal-seats" hidden></p>
+          <p id="vip-seats" hidden></p>
+          <p id="couple-seats" hidden></p>
+        </div>
+        <div id="vip-approval" class="vip-approval" hidden>
+          <p>VIP seats need manager approval.</p>
+          <div id="vip-pin-entry" class="hstack">
+            <label for="manager-pin">Manager PIN</label>
+            <input id="manager-pin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="6-digit PIN">
+            <button type="button" class="button button-primary" id="verify-pin">Verify</button>
+          </div>
+        </div>
+        <h1 id="total-price"></h1>
+      <section id="guest-details" class="guest-details" hidden>
+        <h2>Guest details</h2>
+        <form class="guest-form">
+          <label for="guest-name">
+            Name
+            <input id="guest-name" class="input" type="text" autocomplete="name" required>
+          </label>
+          <label for="guest-email">
+            Email
+            <input id="guest-email" class="input" type="email" autocomplete="email" required>
+          </label>
+          <label for="guest-phone">
+            Phone
+            <input id="guest-phone" class="input" type="tel" autocomplete="tel" required>
+          </label>
+          <label>
+            Promotion code
+            <input id="promotion-code" class="input" type="text" placeholder="Enter promotion code">
+          </label>
+          <button type="submit" class="button button-primary" id="checkout" disabled>CHECK OUT</button>
+        </form>
+      </section>
+      </div>
+    </div>
   </aside>
 
   <footer>

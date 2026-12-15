@@ -37,7 +37,7 @@
 
 body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-columns: minmax(0, 1fr) 500px;
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: var(--spacing-lg);
 
@@ -172,10 +172,25 @@ footer {
 }
 
 .seat {
+  box-sizing: border-box;
   display: inline-block;
   width: 24px;
-  height: 20px;
+  min-width: 24px;
+  height: 28px;
+  padding: 0;
+  border: 0;
   border-radius: 6px 6px 3px 3px;
+  font: 0.6rem sans-serif;
+  cursor: pointer;
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+}
+
+.seat-selected {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .seat-available {
@@ -183,6 +198,22 @@ footer {
 }
 
 .seat-occupied {
+  background-color: #9ca3af;
+}
+
+.seat-vip {
+  background-color: #ab5d5d;
+}
+
+.seat-couple {
+  background-color: #ab5d9a;
+}
+
+.seat-vip.seat-occupied {
+  background-color: #9ca3af;
+}
+
+.seat-couple.seat-occupied {
   background-color: #9ca3af;
 }
 
@@ -199,6 +230,61 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
+}
+
+.seat-legend .seat {
+  cursor: default;
+}
+
+.guest-details {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.guest-details h2 {
+  margin-top: 0;
+}
+
+.guest-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.guest-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.guest-form .input {
+  width: 100%;
+}
+
+.vip-approval {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-danger-bg);
+}
+
+.vip-approval p {
+  margin: 0 0 var(--spacing-sm);
+}
+
+.vip-approval .hstack {
+  flex-wrap: wrap;
+}
+
+#vip-pin-entry[hidden] {
+  display: none;
+}
+
+.checkout-vip-status {
+  color: var(--color-danger);
 }
 
 /* 4. BUTTON, BUTTON STYLE
@@ -467,6 +553,10 @@ footer {
 
 @media (max-width: 768px) {
   body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guest-form {
     grid-template-columns: minmax(0, 1fr);
   }
 
