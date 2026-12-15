@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CinéPOS</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+
+  <header class="view hstack">
+    <h1 class="spacer">CinéPOS</h1>
+    <button type="button" class="button">History</button>
+    <button type="button" class="button">Settings</button>
+  </header>
+
+  <main class="view">
+    <div class="view-content">
+      <section>
+        <ul class="horizontal-list" id="movie-list"></ul>
+      </section>
+
+      <section id="seat-selection" class="seat-selection" aria-live="polite" hidden>
+        <h2 id="seat-selection-title"></h2>
+        <div class="screen" aria-hidden="true">Screen</div>
+        <div id="seat-map" class="seat-map" role="img"></div>
+        <div class="seat-legend" aria-label="Seat availability">
+          <span><span class="seat seat-available" aria-hidden="true"></span> Available</span>
+          <span><span class="seat seat-occupied" aria-hidden="true"></span> Occupied</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="view">
+    <form class="view-content">
+      <div class="hstack">
+        <h2 class="spacer">Checkout</h2>
+        <button type="button" class="button button-destructive">Clear</button>
+      </div>
+    </form>
+  </aside>
+
+  <footer>
+    Copyright &copy; 2026 CinéPOS. All rights reserved.
+  </footer>
+
+</body>
+</html>

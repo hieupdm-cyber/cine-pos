@@ -1,0 +1,489 @@
+/* 1. DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+  /* Colors */
+  --color-primary: #0019a6;
+  --color-text: #111827;
+  --color-secondary: #6b7280;
+  --color-border: #d1d5db;
+  --color-surface: #ffffff;
+  --color-background: #f9fafb;
+
+  /* Destructive */
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fca5a5;
+
+  /* Geometry */
+  --radius: 20px;
+  --gap: 12px;
+  --radius-control: max(0px, calc(var(--radius) - var(--gap)));
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+
+  /* Effects */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transition: 0.2s ease;
+}
+
+
+/* 2. PAGE GRID SHELL
+   --------------------------------------------------------- */
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--spacing-lg);
+
+  min-height: 100vh;
+  margin: 0;
+  padding: var(--spacing-lg);
+  box-sizing: border-box;
+
+  font-family: sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+header,
+footer {
+  grid-column: 1 / -1;
+}
+
+footer {
+  text-align: center;
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+}
+
+
+/* 3. VIEW, REUSABLE SURFACE
+   --------------------------------------------------------- */
+
+.view {
+  box-sizing: border-box;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow-card);
+  padding: var(--gap);
+}
+
+.view-content {
+  box-sizing: border-box;
+  min-width: 0;
+
+  border-radius: var(--radius-control);
+  padding: var(--spacing-md);
+}
+
+.horizontal-list {
+  display: flex;
+  gap: 16px;                /* Space between cards */
+  overflow-x: auto;         /* Enables horizontal scrolling */
+  padding: 12px 0;          /* Room for scrollbar/shadows */
+  list-style: none;         /* Removes default bullet points */
+  margin: 0;
+  scroll-behavior: smooth;  /* Smooth scrolling when triggered by buttons/links */
+}
+
+.horizontal-list > li {
+  flex: 0 0 400px;          /* Prevents shrinking/growing; locks width at 400px */
+  min-width: 0;
+}
+
+.movie-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 160px;
+  align-items: flex-start;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.movie-card img {
+  flex: 0 0 100px;
+  object-fit: cover;
+}
+
+.movie-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.movie-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.seat-selection {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  text-align: center;
+}
+
+.seat-selection h2 {
+  margin: 0 0 var(--spacing-lg);
+}
+
+.screen {
+  max-width: 520px;
+  margin: 0 auto var(--spacing-lg);
+  padding: var(--spacing-sm);
+  border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
+  background-color: #e5e7eb;
+  color: var(--color-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 20px repeat(10, 28px) 20px;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.seat-row-label {
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+}
+
+.seat {
+  display: inline-block;
+  width: 24px;
+  height: 20px;
+  border-radius: 6px 6px 3px 3px;
+}
+
+.seat-available {
+  background-color: #bfdbfe;
+}
+
+.seat-occupied {
+  background-color: #9ca3af;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+}
+
+.seat-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* 4. BUTTON, BUTTON STYLE
+   --------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+
+  background-color: var(--color-surface);
+  color: #374151;
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.button:hover:not(:disabled) {
+  background-color: #f3f4f6;
+}
+
+
+/* Primary Button */
+
+.button-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: #172fc2;
+  border-color: #172fc2;
+}
+
+
+/* Destructive Button */
+
+.button-destructive {
+  color: var(--color-danger);
+}
+
+.button-destructive:hover:not(:disabled) {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+
+/* Disabled Button */
+
+.button:disabled {
+  background-color: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+
+/* 5. HSTACK 
+   --------------------------------------------------------- */
+
+.hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  min-width: 0;
+}
+
+.hstack-leading {
+  justify-content: flex-start;
+}
+
+.hstack-center {
+  justify-content: center;
+}
+
+.hstack-trailing {
+  justify-content: flex-end;
+}
+
+
+/* 6. VSTACK 
+   --------------------------------------------------------- */
+
+.vstack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--spacing-md);
+
+  min-width: 0;
+}
+
+.vstack-leading {
+  align-items: flex-start;
+}
+
+.vstack-center {
+  align-items: center;
+}
+
+.vstack-trailing {
+  align-items: flex-end;
+}
+
+
+/* Remove default heading margins inside horizontal layouts */
+
+.hstack h1,
+.hstack h2,
+.hstack h3 {
+  margin: 0;
+}
+
+
+/* 7. SPACER 
+   --------------------------------------------------------- */
+
+.spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* 8. NAVIGATION STACK
+   --------------------------------------------------------- */
+
+.navigation-stack {
+  grid-column: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* Navigation Bar */
+
+.navigation-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  min-width: 0;
+}
+
+
+/* Navigation Destination */
+
+.navigation-destination > main {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* 9. NAVIGATION LINK
+   --------------------------------------------------------- */
+
+.navigation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+
+  background-color: transparent;
+  color: var(--color-secondary);
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.navigation-link:hover {
+  background-color: #f3f4f6;
+  color: var(--color-text);
+}
+
+.navigation-link.active,
+.navigation-link[aria-current="page"] {
+  background-color: #eef2ff;
+  color: var(--color-primary);
+  border-color: #c7d2fe;
+}
+
+
+/* 10. INPUT OPTIONAL COMPANION COMPONENT
+   --------------------------------------------------------- */
+
+.input {
+  box-sizing: border-box;
+  min-width: 0;
+
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+
+  background-color: var(--color-surface);
+  color: var(--color-text);
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.input-expand {
+  flex: 1 1 0%;
+  width: 0;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.input:hover {
+  border-color: #9ca3af;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.input:disabled {
+  background-color: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+
+/* 11. RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navigation-stack {
+    grid-column: 1;
+  }
+
+  .navigation-bar {
+    flex-wrap: wrap;
+  }
+
+  .navigation-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .navigation-link {
+    white-space: nowrap;
+  }
+}
