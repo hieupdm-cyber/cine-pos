@@ -95,6 +95,24 @@ footer {
   scroll-behavior: smooth;  /* Smooth scrolling when triggered by buttons/links */
 }
 
+.movie-tools,
+.seat-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.movie-tools {
+  justify-content: flex-end;
+}
+
+.movie-tools select,
+.seat-tools select {
+  min-width: 150px;
+}
+
 .horizontal-list > li {
   flex: 0 0 400px;          /* Prevents shrinking/growing; locks width at 400px */
   min-width: 0;
@@ -289,6 +307,28 @@ footer {
 
 .seat-tools {
   margin-bottom: var(--spacing-md);
+}
+
+.insight-report,
+.ticket-search {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.insight-report p,
+.ticket-search p {
+  overflow-wrap: anywhere;
+}
+
+.ticket-search {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.ticket-search h3,
+.ticket-search p {
+  margin: 0;
 }
 
 .app-error {

@@ -21,6 +21,13 @@
   <main class="view">
     <div class="view-content">
       <section>
+        <div class="movie-tools">
+          <label for="movie-sort">Sort movies</label>
+          <select id="movie-sort" class="input">
+            <option value="title">Name (A to Z)</option>
+            <option value="revenue">Revenue (highest first)</option>
+          </select>
+        </div>
         <ul class="horizontal-list" id="movie-list"></ul>
         <p id="app-error" class="app-error" role="alert" hidden></p>
       </section>
@@ -29,6 +36,8 @@
         <h2 id="seat-selection-title"></h2>
         <div class="screen">Screen</div>
         <div class="seat-tools">
+          <label for="room-select">Screening room</label>
+          <select id="room-select" class="input"></select>
           <button type="button" class="button button-primary" id="auto-pick">Auto-pick one seat</button>
         </div>
         <div id="seat-map" class="seat-map"></div>
@@ -73,6 +82,14 @@
             Name
             <input id="guest-name" class="input" type="text" autocomplete="name" required>
           </label>
+          <label for="customer-id">
+            Customer ID
+            <input id="customer-id" class="input" type="text" required>
+          </label>
+          <label for="referrer-id">
+            Referred by customer ID (optional)
+            <input id="referrer-id" class="input" type="text">
+          </label>
           <label for="guest-email">
             Email
             <input id="guest-email" class="input" type="email" autocomplete="email" required>
@@ -93,9 +110,20 @@
           <h2 id="revenue-heading">Revenue</h2>
           <p class="revenue-total" id="revenue-total">VND 0</p>
           <p id="revenue-empty">No completed bookings yet.</p>
+          <div class="insight-report" aria-live="polite">
+            <p id="daily-revenue-report"></p>
+            <p id="vip-customer-report"></p>
+            <p id="empty-seat-report"></p>
+          </div>
           <canvas id="revenue-chart" width="640" height="300" role="img" aria-label="Revenue by movie">
             Revenue by movie chart.
           </canvas>
+          <section class="ticket-search" aria-labelledby="ticket-search-heading">
+            <h3 id="ticket-search-heading">Find customer tickets</h3>
+            <label for="ticket-search-id">Customer ID</label>
+            <input id="ticket-search-id" class="input" type="search">
+            <p id="ticket-search-results" aria-live="polite"></p>
+          </section>
       </section>
     </div>
   </aside>
